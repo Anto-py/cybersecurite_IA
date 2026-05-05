@@ -1,0 +1,976 @@
+<!--
+Palette: Retrofuturiste Phosphore (Hex: #0a0e0a, #0d1f0d, #39ff14, #ffb000, #00d4ff, #ff6b35)
+Style: Terminal CRT, Art Déco géométrique, Phosphore vert/ambre, Scanlines, Glitch
+Confirmations: NO SVG graphics were used. NO Mermaid JS was used.
+-->
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Ère de l'IA Offensive : Cybercriminalité Post-ChatGPT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=VT323&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        retro: {
+                            bg:     '#0a0e0a',
+                            card:   '#0d1f0d',
+                            green:  '#39ff14',
+                            amber:  '#ffb000',
+                            blue:   '#00d4ff',
+                            red:    '#ff6b35',
+                            text:   '#d4edda',
+                            muted:  '#6a9a6a',
+                            dim:    '#1a2e1a',
+                        }
+                    },
+                    fontFamily: {
+                        mono:    ['"Share Tech Mono"', 'monospace'],
+                        display: ['"Orbitron"', 'sans-serif'],
+                        vt:      ['"VT323"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --phosphor: #39ff14;
+            --amber:    #ffb000;
+            --blue:     #00d4ff;
+            --red:      #ff6b35;
+            --dark:     #0a0e0a;
+            --card:     #0d1f0d;
+        }
+
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--dark);
+            color: #d4edda;
+            font-family: 'Share Tech Mono', monospace;
+            overflow-x: hidden;
+        }
+
+        /* ── SCANLINES ── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0,0,0,0.18) 2px,
+                rgba(0,0,0,0.18) 4px
+            );
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* ── GRID BACKGROUND ── */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(57,255,20,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(57,255,20,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ── PHOSPHOR GLOW TEXT ── */
+        .glow-green  { text-shadow: 0 0 8px var(--phosphor), 0 0 20px rgba(57,255,20,0.5); }
+        .glow-amber  { text-shadow: 0 0 8px var(--amber),    0 0 20px rgba(255,176,0,0.5); }
+        .glow-blue   { text-shadow: 0 0 8px var(--blue),     0 0 20px rgba(0,212,255,0.5); }
+        .glow-red    { text-shadow: 0 0 8px var(--red),      0 0 20px rgba(255,107,53,0.5); }
+
+        .box-glow-green  { box-shadow: 0 0 12px rgba(57,255,20,0.4),  inset 0 0 12px rgba(57,255,20,0.04); }
+        .box-glow-amber  { box-shadow: 0 0 12px rgba(255,176,0,0.4),  inset 0 0 12px rgba(255,176,0,0.04); }
+        .box-glow-blue   { box-shadow: 0 0 12px rgba(0,212,255,0.4),  inset 0 0 12px rgba(0,212,255,0.04); }
+        .box-glow-red    { box-shadow: 0 0 12px rgba(255,107,53,0.4), inset 0 0 12px rgba(255,107,53,0.04); }
+
+        /* ── GLITCH ANIMATION ── */
+        @keyframes glitch {
+            0%   { clip-path: inset(80% 0 0 0);    transform: translate(-4px, 0); }
+            20%  { clip-path: inset(20% 0 60% 0);  transform: translate(4px, 0); }
+            40%  { clip-path: inset(50% 0 30% 0);  transform: translate(-2px, 0); }
+            60%  { clip-path: inset(10% 0 80% 0);  transform: translate(3px, 0); }
+            80%  { clip-path: inset(60% 0 10% 0);  transform: translate(-3px, 0); }
+            100% { clip-path: inset(10% 0 80% 0);  transform: translate(0, 0); }
+        }
+
+        .glitch-wrapper { position: relative; display: inline-block; }
+
+        .glitch-wrapper::before,
+        .glitch-wrapper::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+        }
+
+        .glitch-wrapper::before {
+            color: var(--blue);
+            animation: glitch 3s infinite linear alternate-reverse;
+            opacity: 0.6;
+        }
+
+        .glitch-wrapper::after {
+            color: var(--red);
+            animation: glitch 2s infinite linear alternate;
+            opacity: 0.5;
+        }
+
+        /* ── CURSOR BLINK ── */
+        @keyframes blink { 0%,49%{opacity:1} 50%,100%{opacity:0} }
+        .cursor::after {
+            content: '█';
+            color: var(--phosphor);
+            animation: blink 1s step-start infinite;
+            margin-left: 2px;
+        }
+
+        /* ── ART DÉCO CARD ── */
+        .deco-card {
+            background: var(--card);
+            border: 1px solid rgba(57,255,20,0.25);
+            position: relative;
+        }
+
+        .deco-card::before,
+        .deco-card::after {
+            content: '';
+            position: absolute;
+            width: 16px; height: 16px;
+            border-color: var(--phosphor);
+            border-style: solid;
+            opacity: 0.7;
+        }
+
+        .deco-card::before { top: -1px; left: -1px;  border-width: 2px 0 0 2px; }
+        .deco-card::after  { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+        .deco-card-amber {
+            border-color: rgba(255,176,0,0.3);
+        }
+        .deco-card-amber::before,
+        .deco-card-amber::after { border-color: var(--amber); }
+
+        .deco-card-blue {
+            border-color: rgba(0,212,255,0.3);
+        }
+        .deco-card-blue::before,
+        .deco-card-blue::after { border-color: var(--blue); }
+
+        .deco-card-red {
+            border-color: rgba(255,107,53,0.3);
+        }
+        .deco-card-red::before,
+        .deco-card-red::after { border-color: var(--red); }
+
+        /* ── TERMINAL HEADER BAR ── */
+        .term-bar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            background: rgba(57,255,20,0.07);
+            border-bottom: 1px solid rgba(57,255,20,0.2);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--phosphor);
+            letter-spacing: 0.08em;
+        }
+
+        .term-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--phosphor);
+            box-shadow: 0 0 6px var(--phosphor);
+        }
+
+        /* ── DECO DIVIDER ── */
+        .deco-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 16px 0;
+        }
+        .deco-divider::before,
+        .deco-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(57,255,20,0.4), transparent);
+        }
+        .deco-divider span {
+            color: var(--phosphor);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            opacity: 0.7;
+        }
+
+        /* ── STAT CARD ── */
+        .stat-card {
+            background: var(--card);
+            border: 1px solid rgba(57,255,20,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+        }
+
+        .stat-card.s-red::before    { background: var(--red);    box-shadow: 0 0 8px var(--red); }
+        .stat-card.s-blue::before   { background: var(--blue);   box-shadow: 0 0 8px var(--blue); }
+        .stat-card.s-amber::before  { background: var(--amber);  box-shadow: 0 0 8px var(--amber); }
+
+        /* ── NAV ── */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10,14,10,0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(57,255,20,0.2);
+            box-shadow: 0 2px 20px rgba(57,255,20,0.05);
+        }
+
+        /* ── CHART CONTAINERS ── */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin: 0 auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container { height: 400px; }
+        }
+
+        /* ── PROCESS STEP ── */
+        .step-node {
+            width: 3rem; height: 3rem;
+            border-radius: 0;
+            border: 2px solid var(--phosphor);
+            background: var(--card);
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--phosphor);
+            box-shadow: 0 0 12px rgba(57,255,20,0.4);
+            position: relative;
+            z-index: 10;
+            clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+        }
+
+        /* ── SECTION LABEL ── */
+        .section-tag {
+            display: inline-block;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.25em;
+            color: var(--phosphor);
+            background: rgba(57,255,20,0.08);
+            border: 1px solid rgba(57,255,20,0.3);
+            padding: 3px 10px;
+            margin-bottom: 12px;
+        }
+
+        /* ── SCROLLBAR ── */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--dark); }
+        ::-webkit-scrollbar-thumb { background: rgba(57,255,20,0.4); }
+
+        /* ── VT323 LARGE NUMBERS ── */
+        .vt-stat {
+            font-family: 'VT323', monospace;
+            line-height: 1;
+        }
+
+        /* ── DECO CORNER BORDER LARGE ── */
+        .corner-border {
+            position: relative;
+        }
+        .corner-border::before,
+        .corner-border::after,
+        .corner-border > span.cb-tl,
+        .corner-border > span.cb-br {
+            content: '';
+            position: absolute;
+            width: 24px; height: 24px;
+            border-color: var(--phosphor);
+            border-style: solid;
+            opacity: 0.5;
+        }
+        .corner-border::before   { top: 0;    left: 0;   border-width: 2px 0 0 2px; }
+        .corner-border::after    { top: 0;    right: 0;  border-width: 2px 2px 0 0; }
+
+        /* ── NAV LINK ── */
+        .nav-link {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            color: var(--phosphor);
+            opacity: 0.6;
+            transition: all 0.2s;
+            padding: 4px 8px;
+            border: 1px solid transparent;
+        }
+        .nav-link:hover {
+            opacity: 1;
+            border-color: rgba(57,255,20,0.4);
+            background: rgba(57,255,20,0.05);
+        }
+
+        /* ── HIGHLIGHT BOX ── */
+        .highlight-box {
+            background: rgba(57,255,20,0.05);
+            border-left: 3px solid var(--phosphor);
+            padding: 12px 16px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.85rem;
+        }
+
+        /* ── PULSE ANIMATION ── */
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 8px rgba(57,255,20,0.3); }
+            50%       { box-shadow: 0 0 20px rgba(57,255,20,0.7), 0 0 40px rgba(57,255,20,0.2); }
+        }
+        .pulse-green { animation: pulse-glow 2.5s ease-in-out infinite; }
+
+        /* ── TICKER SCROLL ── */
+        @keyframes ticker {
+            0%   { transform: translateX(100vw); }
+            100% { transform: translateX(-100%); }
+        }
+        .ticker-inner {
+            white-space: nowrap;
+            animation: ticker 30s linear infinite;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--phosphor);
+            opacity: 0.5;
+            letter-spacing: 0.1em;
+        }
+
+        /* ── MAIN CONTENT ABOVE Z-INDEX ── */
+        nav, header, main, footer, section, .deco-card, .stat-card {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- TICKER -->
+    <div class="overflow-hidden bg-retro-bg border-b border-retro-green/10 py-1">
+        <div class="ticker-inner">
+            ▸ ALERTE NIVEAU 4 : 1265% de hausse phishing post-ChatGPT &nbsp;&nbsp;◈&nbsp;&nbsp; DÉPLOIEMENT IA OFFENSIF DÉTECTÉ &nbsp;&nbsp;◈&nbsp;&nbsp; COÛT GLOBAL CYBERCRIMINALITÉ $10.5T EN 2025 &nbsp;&nbsp;◈&nbsp;&nbsp; WORMGPT · FRAUDGPT · DARKBERT EN CIRCULATION &nbsp;&nbsp;◈&nbsp;&nbsp; RÉSISTANCE RECOMMANDÉE : IA DÉFENSIVE &nbsp;&nbsp;◈&nbsp;&nbsp;
+        </div>
+    </div>
+
+    <!-- NAV -->
+    <nav class="px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="font-display text-lg font-bold tracking-widest glow-green text-retro-green">
+                CYBER<span class="text-retro-amber glow-amber">INTEL</span><span class="text-retro-green/40">_2025</span>
+            </div>
+            <div class="hidden md:flex space-x-2">
+                <a href="#overview"      class="nav-link">[ APERÇU ]</a>
+                <a href="#vectors"       class="nav-link">[ VECTEURS ]</a>
+                <a href="#capabilities"  class="nav-link">[ CAPACITÉS ]</a>
+                <a href="#process"       class="nav-link">[ PROCESSUS ]</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HEADER -->
+    <header class="max-w-7xl mx-auto px-6 py-20 text-center" id="overview">
+
+        <div class="section-tag">// RAPPORT CONFIDENTIEL — NIVEAU ALPHA //</div>
+
+        <h1 class="font-display text-4xl md:text-6xl font-black mb-6 tracking-tight leading-tight">
+            <div class="glitch-wrapper glow-green text-retro-green" data-text="L'ÈRE DE">L'ÈRE DE</div>
+            <br>
+            <span class="text-retro-amber glow-amber">L'IA OFFENSIVE</span>
+        </h1>
+
+        <div class="deco-divider"><span>◈ CYBERCRIMINALITÉ POST-CHATGPT ◈</span></div>
+
+        <p class="font-mono text-base md:text-lg text-retro-muted max-w-3xl mx-auto leading-relaxed cursor mb-8">
+            Depuis le lancement de ChatGPT fin 2022, la cybercriminalité a subi une mutation sans précédent. L'intelligence artificielle générative a démocratisé les cyberattaques, les rendant plus rapides, moins chères et dramatiquement plus sophistiquées.
+        </p>
+
+        <!-- STATS -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16">
+
+            <div class="stat-card s-red rounded-none p-8 box-glow-red">
+                <div class="term-bar mb-4">
+                    <div class="term-dot" style="background:var(--red);box-shadow:0 0 6px var(--red);"></div>
+                    <span style="color:var(--red);">STAT_PHISHING.LOG</span>
+                </div>
+                <div class="vt-stat text-6xl text-retro-red glow-red mb-3">+1265%</div>
+                <div class="text-retro-muted font-mono text-sm">Hausse des emails de phishing malveillants depuis le T4&nbsp;2022</div>
+            </div>
+
+            <div class="stat-card s-blue rounded-none p-8 box-glow-blue pulse-green">
+                <div class="term-bar mb-4" style="border-color:rgba(0,212,255,0.2);background:rgba(0,212,255,0.07);">
+                    <div class="term-dot" style="background:var(--blue);box-shadow:0 0 6px var(--blue);"></div>
+                    <span style="color:var(--blue);">STAT_SPEED.LOG</span>
+                </div>
+                <div class="vt-stat text-6xl text-retro-blue glow-blue mb-3">-90%</div>
+                <div class="text-retro-muted font-mono text-sm">Temps requis pour générer un malware polymorphe basique</div>
+            </div>
+
+            <div class="stat-card s-amber rounded-none p-8 box-glow-amber">
+                <div class="term-bar mb-4" style="border-color:rgba(255,176,0,0.2);background:rgba(255,176,0,0.07);">
+                    <div class="term-dot" style="background:var(--amber);box-shadow:0 0 6px var(--amber);"></div>
+                    <span style="color:var(--amber);">STAT_COST.LOG</span>
+                </div>
+                <div class="vt-stat text-6xl text-retro-amber glow-amber mb-3">$10.5T</div>
+                <div class="text-retro-muted font-mono text-sm">Coût annuel projeté de la cybercriminalité d'ici 2025</div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="max-w-7xl mx-auto px-6 py-12 space-y-24">
+
+        <!-- PHISHING SECTION -->
+        <section id="trends" class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <div class="section-tag">// MODULE 01 — TENDANCES</div>
+                <h2 class="font-display text-2xl font-bold mb-4 text-retro-green glow-green tracking-wide">
+                    L'EXPLOSION DU PHISHING
+                </h2>
+                <div class="deco-divider"><span>─────</span></div>
+                <p class="font-mono text-sm text-retro-muted mb-5 leading-relaxed">
+                    L'impact le plus immédiat et mesurable de l'IA générative s'est manifesté dans l'ingénierie sociale. Avant les LLMs, les emails de phishing étaient souvent trahis par des fautes d'orthographe ou une syntaxe maladroite.
+                </p>
+                <p class="font-mono text-sm text-retro-muted mb-6 leading-relaxed">
+                    Aujourd'hui, l'IA permet de générer des messages parfaitement traduits, contextuellement précis et psychologiquement persuasifs à une échelle industrielle. Le graphique montre l'inflexion brutale du volume d'attaques coïncidant avec la disponibilité publique des LLMs.
+                </p>
+                <div class="highlight-box">
+                    <span class="text-retro-green">▸ CONSTAT CLÉ :</span> La barrière linguistique et culturelle pour les attaquants internationaux a totalement disparu.
+                </div>
+            </div>
+
+            <div class="deco-card rounded-none">
+                <div class="term-bar">
+                    <div class="term-dot"></div>
+                    <span>PHISHING_VOLUME_CHART.EXE — RUNNING</span>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-display text-xs text-center font-semibold mb-4 text-retro-muted tracking-widest">VOLUME DES ATTAQUES DE PHISHING (INDICE BASE 100)</h3>
+                    <div class="chart-container">
+                        <canvas id="phishingChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VECTORS SECTION -->
+        <section id="vectors" class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="lg:order-2">
+                <div class="section-tag" style="color:var(--amber);background:rgba(255,176,0,0.08);border-color:rgba(255,176,0,0.3);">// MODULE 02 — VECTEURS</div>
+                <h2 class="font-display text-2xl font-bold mb-4 text-retro-amber glow-amber tracking-wide">
+                    L'ARSENAL DOPÉ À L'IA
+                </h2>
+                <div class="deco-divider" style="--phosphor:var(--amber)"><span style="color:var(--amber)">─────</span></div>
+                <p class="font-mono text-sm text-retro-muted mb-5 leading-relaxed">
+                    L'IA générative est exploitée à chaque étape de la chaîne d'attaque. Les attaquants utilisent des "Jailbreaks" sur des modèles commerciaux, ou déploient leurs propres modèles non censurés comme <em>WormGPT</em> ou <em>FraudGPT</em>.
+                </p>
+                <ul class="space-y-4 font-mono text-sm text-retro-muted">
+                    <li class="flex items-start gap-3">
+                        <span class="text-retro-amber glow-amber mt-0.5">►</span>
+                        <span><span class="text-retro-text">CODE MALVEILLANT :</span> Génération rapide de scripts d'exfiltration et de malwares polymorphes capables de modifier leur signature.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-retro-amber glow-amber mt-0.5">►</span>
+                        <span><span class="text-retro-text">DEEPFAKES :</span> Clonage vocal pour les arnaques au président (BEC) causant des millions de pertes.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-retro-amber glow-amber mt-0.5">►</span>
+                        <span><span class="text-retro-text">RECONNAISSANCE :</span> Analyse automatisée de vastes volumes de données OSINT pour cibler les employés clés.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="deco-card deco-card-amber rounded-none lg:order-1">
+                <div class="term-bar" style="background:rgba(255,176,0,0.07);border-color:rgba(255,176,0,0.2);">
+                    <div class="term-dot" style="background:var(--amber);box-shadow:0 0 6px var(--amber);"></div>
+                    <span style="color:var(--amber);">ATTACK_VECTORS.EXE — RUNNING</span>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-display text-xs text-center font-semibold mb-4 text-retro-muted tracking-widest">RÉPARTITION CAS D'USAGE IA PAR LES ATTAQUANTS</h3>
+                    <div class="chart-container">
+                        <canvas id="vectorsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CAPABILITIES SECTION -->
+        <section id="capabilities" class="deco-card corner-border rounded-none p-0">
+            <div class="term-bar" style="background:rgba(0,212,255,0.07);border-color:rgba(0,212,255,0.2);">
+                <div class="term-dot" style="background:var(--blue);box-shadow:0 0 6px var(--blue);"></div>
+                <span style="color:var(--blue);">// MODULE 03 — PARADIGM_SHIFT.EXE — RUNNING</span>
+            </div>
+
+            <div class="p-8 md:p-12">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <div class="section-tag" style="color:var(--blue);background:rgba(0,212,255,0.08);border-color:rgba(0,212,255,0.3);">// MODULE 03 — CHANGEMENT DE PARADIGME</div>
+                    <h2 class="font-display text-2xl font-bold mb-4 text-retro-blue glow-blue tracking-wide">
+                        LE CHANGEMENT DE PARADIGME
+                    </h2>
+                    <p class="font-mono text-sm text-retro-muted leading-relaxed">
+                        L'asymétrie s'est creusée. Le graphique radar illustre l'évolution des capacités d'un cybercriminel moyen. L'IA n'a pas seulement amélioré la sophistication, elle a drastiquement abaissé le coût d'accès, permettant aux "Script Kiddies" de lancer des attaques de niveau étatique (APT).
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="chart-container">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="deco-card deco-card-blue rounded-none p-5">
+                            <h4 class="font-display text-sm font-bold text-retro-blue glow-blue mb-2 tracking-widest">VITESSE &amp; ÉCHELLE</h4>
+                            <p class="font-mono text-xs text-retro-muted leading-relaxed">L'automatisation LLM permet de cibler des milliers de victimes simultanément avec des messages hyper-personnalisés, contre une approche manuelle chronophage.</p>
+                        </div>
+                        <div class="deco-card deco-card-amber rounded-none p-5">
+                            <h4 class="font-display text-sm font-bold text-retro-amber glow-amber mb-2 tracking-widest">SOPHISTICATION</h4>
+                            <p class="font-mono text-xs text-retro-muted leading-relaxed">Le code généré par l'IA peut identifier les vulnérabilités réseau plus rapidement et s'adapter dynamiquement aux environnements de défense.</p>
+                        </div>
+                        <div class="deco-card rounded-none p-5">
+                            <h4 class="font-display text-sm font-bold text-retro-green glow-green mb-2 tracking-widest">ACCESSIBILITÉ</h4>
+                            <p class="font-mono text-xs text-retro-muted leading-relaxed">La barrière technique est brisée. Des requêtes en langage naturel (prompts) suffisent désormais pour orchestrer une chaîne d'attaque complexe.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROCESS SECTION -->
+        <section id="process">
+            <div class="text-center mb-12">
+                <div class="section-tag" style="color:var(--red);background:rgba(255,107,53,0.08);border-color:rgba(255,107,53,0.3);">// MODULE 04 — SÉQUENCE D'ATTAQUE</div>
+                <h2 class="font-display text-2xl font-bold mb-4 text-retro-red glow-red tracking-wide">
+                    L'ANATOMIE D'UNE ATTAQUE GÉNÉRATIVE
+                </h2>
+                <p class="font-mono text-sm text-retro-muted max-w-2xl mx-auto">
+                    Découvrez comment les cybercriminels intègrent les LLMs dans leur flux opérationnel, transformant un processus manuel de plusieurs jours en une exécution automatisée de quelques minutes.
+                </p>
+            </div>
+
+            <div class="relative max-w-5xl mx-auto">
+                <div class="hidden md:block absolute top-[1.5rem] left-[10%] right-[10%] h-px"
+                     style="background: repeating-linear-gradient(90deg, rgba(57,255,20,0.4) 0, rgba(57,255,20,0.4) 8px, transparent 8px, transparent 16px);">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+
+                    <div class="flex flex-col items-center group">
+                        <div class="step-node mb-4 group-hover:bg-retro-green group-hover:text-retro-bg transition-all duration-200">01</div>
+                        <div class="deco-card rounded-none p-5 w-full text-center h-full">
+                            <h4 class="font-display text-xs font-bold text-retro-text mb-3 tracking-widest">RECONNAISSANCE OSINT</h4>
+                            <p class="font-mono text-xs text-retro-muted">Un script interroge un LLM pour analyser les profils LinkedIn et identifier les maillons faibles (nouveaux employés).</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col items-center group">
+                        <div class="step-node mb-4 group-hover:bg-retro-amber group-hover:text-retro-bg transition-all duration-200"
+                             style="border-color:var(--amber);color:var(--amber);box-shadow:0 0 12px rgba(255,176,0,0.4);">02</div>
+                        <div class="deco-card deco-card-amber rounded-none p-5 w-full text-center h-full">
+                            <h4 class="font-display text-xs font-bold text-retro-text mb-3 tracking-widest">GÉNÉRATION DU LEURRE</h4>
+                            <p class="font-mono text-xs text-retro-muted">L'IA rédige un email d'urgence imitant parfaitement le ton du PDG, sans aucune faute de grammaire.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col items-center group">
+                        <div class="step-node mb-4 group-hover:bg-retro-blue group-hover:text-retro-bg transition-all duration-200"
+                             style="border-color:var(--blue);color:var(--blue);box-shadow:0 0 12px rgba(0,212,255,0.4);">03</div>
+                        <div class="deco-card deco-card-blue rounded-none p-5 w-full text-center h-full">
+                            <h4 class="font-display text-xs font-bold text-retro-text mb-3 tracking-widest">CRÉATION DU PAYLOAD</h4>
+                            <p class="font-mono text-xs text-retro-muted">Utilisation d'un modèle non censuré (FraudGPT) pour écrire un script PowerShell furtif joint à l'email.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col items-center group">
+                        <div class="step-node mb-4 group-hover:bg-retro-red group-hover:text-retro-bg transition-all duration-200"
+                             style="border-color:var(--red);color:var(--red);box-shadow:0 0 12px rgba(255,107,53,0.4);">04</div>
+                        <div class="deco-card deco-card-red rounded-none p-5 w-full text-center h-full">
+                            <h4 class="font-display text-xs font-bold text-retro-text mb-3 tracking-widest">DÉPLOIEMENT &amp; ÉVASION</h4>
+                            <p class="font-mono text-xs text-retro-muted">Le malware s'exécute. S'il détecte un antivirus, l'IA intégrée réécrit son propre code (polymorphisme) pour échapper à la détection.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- MATRIX SECTION -->
+        <section id="matrix" class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+            <div class="xl:col-span-1">
+                <div class="section-tag">// MODULE 05 — MATRICE</div>
+                <h2 class="font-display text-2xl font-bold mb-4 text-retro-green glow-green tracking-wide">
+                    MATRICE DES MENACES
+                </h2>
+                <div class="deco-divider"><span>─────</span></div>
+                <p class="font-mono text-sm text-retro-muted mb-6 leading-relaxed">
+                    Ce graphique compare la sophistication technique de différentes méthodes d'attaque par rapport à leur volume d'occurrence estimé, démontrant comment l'IA déplace les menaces vers le quadrant supérieur droit.
+                </p>
+                <div class="deco-card rounded-none p-4 border-l-2 border-retro-green">
+                    <h4 class="font-display text-xs font-bold text-retro-text mb-2 tracking-widest">TRADITIONNEL vs IA</h4>
+                    <p class="font-mono text-xs text-retro-muted">Les attaques manuelles sont soit complexes (faible volume), soit simples (haut volume). Les attaques IA brisent ce compromis.</p>
+                </div>
+            </div>
+            <div class="xl:col-span-2 deco-card rounded-none">
+                <div class="term-bar">
+                    <div class="term-dot"></div>
+                    <span>SCATTER_MATRIX.EXE — RUNNING</span>
+                </div>
+                <div class="p-4">
+                    <div id="plotlyScatter" style="width:100%; height:430px;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- IMPACT SECTION -->
+        <section id="impact" class="text-center border-t border-retro-green/10 pt-16">
+            <div class="section-tag" style="color:var(--red);background:rgba(255,107,53,0.08);border-color:rgba(255,107,53,0.3);">// MODULE 06 — IMPACT FINANCIER</div>
+            <h2 class="font-display text-2xl font-bold mb-4 text-retro-red glow-red tracking-wide">
+                L'IMPACT FINANCIER GLOBAL
+            </h2>
+            <div class="deco-divider" style="max-width:400px;margin:0 auto 24px;"><span style="color:var(--red)">─────</span></div>
+            <p class="font-mono text-sm text-retro-muted max-w-3xl mx-auto mb-10 leading-relaxed">
+                L'industrialisation de la cybercriminalité par l'IA a un coût astronomique. Si la cybercriminalité était un pays, elle serait la <span class="text-retro-red">3ème économie mondiale</span> derrière les États-Unis et la Chine.
+            </p>
+            <div class="max-w-4xl mx-auto deco-card deco-card-red rounded-none">
+                <div class="term-bar" style="background:rgba(255,107,53,0.07);border-color:rgba(255,107,53,0.2);">
+                    <div class="term-dot" style="background:var(--red);box-shadow:0 0 6px var(--red);"></div>
+                    <span style="color:var(--red);">FINANCIAL_IMPACT.EXE — RUNNING</span>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-display text-xs text-center font-semibold mb-4 text-retro-muted tracking-widest">COÛT ANNUEL DE LA CYBERCRIMINALITÉ (EN TRILLIONS DE $)</h3>
+                    <div class="chart-container" style="height:400px;">
+                        <canvas id="impactChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-retro-green/10 mt-20 py-10 text-center" style="background:rgba(13,31,13,0.5);">
+        <div class="deco-divider max-w-md mx-auto"><span>◈◈◈</span></div>
+        <p class="font-display text-base font-bold text-retro-green glow-green tracking-widest mb-3">
+            LA DÉFENSE DOIT ÉVOLUER
+        </p>
+        <p class="font-mono text-xs text-retro-muted max-w-xl mx-auto px-6 mb-4">
+            Face à l'IA offensive, la seule réponse viable est l'IA défensive. Les organisations doivent adopter des systèmes de détection comportementale autonomes capables de contrer des menaces générées à la vitesse de la machine.
+        </p>
+        <div class="font-mono text-xs text-retro-muted/40 mt-4">
+            SOURCE : ESTIMATIONS SYNTHÉTIQUES — CYBERSECURITY VENTURES / SLASHNEXT — 2022–2025
+        </div>
+        <div class="font-mono text-xs text-retro-muted/20 mt-2 tracking-widest">
+            ▸ FIN DE TRANSMISSION ◈
+        </div>
+    </footer>
+
+    <script>
+        /* ── CHART DEFAULTS ── */
+        const RETRO = {
+            green:  '#39ff14',
+            amber:  '#ffb000',
+            blue:   '#00d4ff',
+            red:    '#ff6b35',
+            muted:  '#6a9a6a',
+            text:   '#d4edda',
+            card:   '#0d1f0d',
+        };
+
+        Chart.defaults.color = RETRO.muted;
+        Chart.defaults.font.family = "'Share Tech Mono', monospace";
+        Chart.defaults.font.size   = 11;
+
+        const wrapLabel = (label) => {
+            if (label.length <= 16) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let cur = words[0];
+            for (let i = 1; i < words.length; i++) {
+                if (cur.length + words[i].length + 1 > 16) { lines.push(cur); cur = words[i]; }
+                else cur += ' ' + words[i];
+            }
+            lines.push(cur);
+            return lines;
+        };
+        const processLabels = (labels) => labels.map(wrapLabel);
+
+        const tooltipConfig = {
+            callbacks: {
+                title(items) {
+                    const item = items[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    return Array.isArray(label) ? label.join(' ') : label;
+                }
+            }
+        };
+
+        const tooltipPlugin = {
+            backgroundColor: '#0d1f0d',
+            borderColor: 'rgba(57,255,20,0.4)',
+            borderWidth: 1,
+            titleColor: RETRO.green,
+            bodyColor: RETRO.muted,
+            padding: 10,
+        };
+
+        /* ── PHISHING CHART ── */
+        new Chart(document.getElementById('phishingChart').getContext('2d'), {
+            type: 'line',
+            data: {
+                labels: processLabels(['T1 2022','T2 2022','T3 2022','T4 2022','T1 2023','T2 2023','T3 2023','T4 2023','T1 2024']),
+                datasets: [{
+                    label: 'Index Volume Phishing',
+                    data: [100, 105, 112, 140, 380, 650, 980, 1365, 1500],
+                    borderColor: RETRO.green,
+                    backgroundColor: (ctx) => {
+                        const g = ctx.chart.ctx.createLinearGradient(0, 0, 0, 400);
+                        g.addColorStop(0, 'rgba(57,255,20,0.2)');
+                        g.addColorStop(1, 'rgba(57,255,20,0)');
+                        return g;
+                    },
+                    borderWidth: 2,
+                    pointBackgroundColor: RETRO.amber,
+                    pointBorderColor: RETRO.card,
+                    pointRadius: 5,
+                    pointHoverRadius: 8,
+                    fill: true,
+                    tension: 0.4,
+                    shadowColor: RETRO.green,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { ...tooltipPlugin, ...tooltipConfig }
+                },
+                scales: {
+                    y: { grid: { color: 'rgba(57,255,20,0.06)' }, ticks: { color: RETRO.muted }, beginAtZero: true },
+                    x: { grid: { display: false },               ticks: { color: RETRO.muted } }
+                }
+            }
+        });
+
+        /* ── VECTORS DONUT ── */
+        new Chart(document.getElementById('vectorsChart').getContext('2d'), {
+            type: 'doughnut',
+            data: {
+                labels: processLabels([
+                    'Ingénierie Sociale Avancée',
+                    'Génération Scripts Malveillants',
+                    'Deepfakes (Audio/Vidéo)',
+                    'Automatisation Reconnaissance',
+                    'Analyse de Vulnérabilités'
+                ]),
+                datasets: [{
+                    data: [45, 25, 15, 10, 5],
+                    backgroundColor: [RETRO.amber, RETRO.green, RETRO.blue, RETRO.red, '#8b5cf6'],
+                    borderWidth: 0,
+                    hoverOffset: 12
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '72%',
+                plugins: {
+                    legend: { position: 'bottom', labels: { padding: 16, color: RETRO.text, boxWidth: 12 } },
+                    tooltip: { ...tooltipPlugin, ...tooltipConfig }
+                }
+            }
+        });
+
+        /* ── RADAR CHART ── */
+        new Chart(document.getElementById('radarChart').getContext('2d'), {
+            type: 'radar',
+            data: {
+                labels: processLabels(['Vitesse Exécution','Échelle Attaque','Sophistication','Furtivité','Accessibilité']),
+                datasets: [
+                    {
+                        label: "Avant l'IA",
+                        data: [30, 40, 40, 50, 20],
+                        backgroundColor: 'rgba(106,154,106,0.15)',
+                        borderColor: RETRO.muted,
+                        borderWidth: 1,
+                        pointBackgroundColor: RETRO.muted,
+                        borderDash: [4, 4],
+                    },
+                    {
+                        label: "Avec l'IA Générative",
+                        data: [95, 90, 85, 75, 95],
+                        backgroundColor: 'rgba(57,255,20,0.12)',
+                        borderColor: RETRO.green,
+                        borderWidth: 2,
+                        pointBackgroundColor: RETRO.green,
+                        pointRadius: 4,
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { color: 'rgba(57,255,20,0.1)' },
+                        grid:        { color: 'rgba(57,255,20,0.1)' },
+                        pointLabels: { color: RETRO.text, font: { size: 11, family: "'Share Tech Mono'" } },
+                        ticks:       { display: false, min: 0, max: 100 }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'top', labels: { color: RETRO.text, boxWidth: 12 } },
+                    tooltip: { ...tooltipPlugin, ...tooltipConfig }
+                }
+            }
+        });
+
+        /* ── IMPACT BAR CHART ── */
+        new Chart(document.getElementById('impactChart').getContext('2d'), {
+            type: 'bar',
+            data: {
+                labels: processLabels(['2021', '2022', '2023', '2024 (Est.)', '2025 (Proj.)']),
+                datasets: [{
+                    label: 'Coût Global ($ Trillions)',
+                    data: [6.0, 7.0, 8.1, 9.5, 10.5],
+                    backgroundColor: (ctx) => {
+                        const { ctx: c, chartArea } = ctx.chart;
+                        if (!chartArea) return null;
+                        const g = c.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
+                        g.addColorStop(0, 'rgba(255,107,53,0.15)');
+                        g.addColorStop(1, 'rgba(255,107,53,0.85)');
+                        return g;
+                    },
+                    borderColor: RETRO.red,
+                    borderWidth: 1,
+                    borderRadius: 0,
+                    hoverBackgroundColor: 'rgba(255,107,53,0.9)',
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        ...tooltipPlugin,
+                        callbacks: {
+                            ...tooltipConfig.callbacks,
+                            label: (item) => ` $${item.raw}T`
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        grid: { color: 'rgba(57,255,20,0.06)' },
+                        ticks: { color: RETRO.muted, callback: (v) => '$' + v + 'T' }
+                    },
+                    x: { grid: { display: false }, ticks: { color: RETRO.muted } }
+                }
+            }
+        });
+
+        /* ── PLOTLY SCATTER ── */
+        const trace1 = {
+            x: [20, 35, 80],
+            y: [85, 20, 15],
+            mode: 'markers+text',
+            type: 'scattergl',
+            name: 'Attaques Classiques',
+            text: ['Phishing de Masse', 'Ransomware Ciblé', 'Exploit Zero-Day'],
+            textposition: 'top center',
+            textfont: { color: RETRO.blue, size: 11, family: "'Share Tech Mono'" },
+            marker: {
+                size: [22, 32, 42],
+                color: RETRO.blue,
+                opacity: 0.75,
+                line: { width: 1, color: RETRO.card }
+            }
+        };
+
+        const trace2 = {
+            x: [60, 75, 90],
+            y: [90, 70, 60],
+            mode: 'markers+text',
+            type: 'scattergl',
+            name: 'Attaques Assistées IA',
+            text: ['Phishing Génératif', 'Polymorphisme Auto.', 'Deepfake BEC'],
+            textposition: 'top center',
+            textfont: { color: RETRO.amber, size: 11, family: "'Share Tech Mono'" },
+            marker: {
+                size: [28, 38, 48],
+                color: RETRO.amber,
+                opacity: 0.85,
+                line: { width: 1, color: RETRO.card },
+                symbol: 'diamond',
+            }
+        };
+
+        Plotly.newPlot('plotlyScatter', [trace1, trace2], {
+            plot_bgcolor:  'transparent',
+            paper_bgcolor: 'transparent',
+            font: { color: RETRO.muted, family: "'Share Tech Mono', monospace", size: 11 },
+            xaxis: {
+                title: { text: 'SOPHISTICATION TECHNIQUE', font: { color: RETRO.muted } },
+                gridcolor: 'rgba(57,255,20,0.07)',
+                linecolor: 'rgba(57,255,20,0.2)',
+                tickcolor: 'rgba(57,255,20,0.2)',
+                range: [0, 100]
+            },
+            yaxis: {
+                title: { text: 'VOLUME ESTIMÉ (ÉCHELLE RELATIVE)', font: { color: RETRO.muted } },
+                gridcolor: 'rgba(57,255,20,0.07)',
+                linecolor: 'rgba(57,255,20,0.2)',
+                tickcolor: 'rgba(57,255,20,0.2)',
+                range: [0, 100]
+            },
+            margin: { t: 20, b: 50, l: 60, r: 20 },
+            showlegend: true,
+            legend: {
+                x: 0.03, y: 0.97,
+                bgcolor: 'rgba(10,14,10,0.85)',
+                bordercolor: 'rgba(57,255,20,0.25)',
+                borderwidth: 1,
+                font: { color: RETRO.text, family: "'Share Tech Mono'" }
+            },
+            hovermode: 'closest'
+        }, { responsive: true, displayModeBar: false });
+    </script>
+</body>
+</html>
